@@ -278,6 +278,9 @@ chmod 0600 "$TMP"
 mv -f "$TMP" "$PERSIST_DIR/region.txt"
 chmod 644 "$PERSIST_DIR/region.txt"
 
+# Refresh the server list the applet menu reads (refetched at most once a day)
+get_server_list >/dev/null || true
+
 save_current_region
 
 if get_and_persist_token; then
