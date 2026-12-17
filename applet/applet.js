@@ -964,11 +964,11 @@ const PIAVPNApplet = class PIAVPNApplet extends Applet.IconApplet {
                 try {
                     let [, stdout, stderr] = proc.communicate_utf8_finish(result);
                     
-                    if (stdout && stdout.indexOf('OPEN') !== -1) {
+                    if (stdout && /tcp open/i.test(stdout)) {
                         if (this.port_test_item) {
                             this.port_test_item.label.set_text("✓ Port OPEN");
                         }
-                    } else if (stdout && stdout.indexOf('CLOSED') !== -1) {
+                    } else if (stdout && /tcp closed/i.test(stdout)) {
                         if (this.port_test_item) {
                             this.port_test_item.label.set_text("✗ Port CLOSED");
                         }

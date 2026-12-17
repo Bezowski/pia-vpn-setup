@@ -266,7 +266,7 @@ check_port_forwarding() {
             
             # Test if port is actually open
             print_info "Testing if port $port is open (this takes a few seconds)..."
-            local port_test=$(curl -s --max-time 10 "https://www.slsknet.org/porttest.php?port=$port" | grep -oP 'Port: \d+/tcp \K[A-Z]+' || echo "UNKNOWN")
+            local port_test=$(curl -s --max-time 10 "https://www.slsknet.org/porttest.php?port=$port" | grep -oiP 'Port: \d+/tcp \K[A-Z]+' | tr a-z A-Z || echo "UNKNOWN")
             
             if [ "$port_test" = "OPEN" ]; then
                 print_pass "Port $port is OPEN and accessible from the internet"
