@@ -48,6 +48,7 @@ TOKEN_FILE="$PERSIST_DIR/token.txt"
 PORT_FILE="$PERSIST_DIR/forwarded_port"
 PAYLOAD_FILE="$PERSIST_DIR/payload.txt"
 SIGNATURE_FILE="$PERSIST_DIR/signature.txt"
+/bin/chmod 0600 "$PAYLOAD_FILE" "$SIGNATURE_FILE" 2>/dev/null || true
 
 # Reuse persisted token if present
 if [ -f "$TOKEN_FILE" ] && [ -s "$TOKEN_FILE" ]; then
@@ -125,7 +126,7 @@ save_signature() {
   echo "$payload" > "$tmp_payload"
   echo "$signature" > "$tmp_signature"
   
-  /bin/chmod 0644 "$tmp_payload" "$tmp_signature"
+  /bin/chmod 0600 "$tmp_payload" "$tmp_signature"
   /bin/mv -f "$tmp_payload" "$PAYLOAD_FILE"
   /bin/mv -f "$tmp_signature" "$SIGNATURE_FILE"
   
@@ -284,8 +285,6 @@ fi
 
 # Display signature info
 echo -ne "
-Signature ${green}$signature${nc}
-Payload   ${green}$payload${nc}
 
 --> The port is ${green}$port${nc} and it will expire on ${red}$expires_at${nc}. <--
 

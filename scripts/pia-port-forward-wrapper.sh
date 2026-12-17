@@ -80,7 +80,6 @@ if ! echo "$PIA_TOKEN" | grep -qE '^[A-Za-z0-9+/=_-]{20,}$'; then
     echo "Warning: Token doesn't look like a valid PIA token" >&2
 fi
 
-echo "  Token:    ${PIA_TOKEN:0:20}... ($(echo -n "$PIA_TOKEN" | wc -c) chars)"
 
 # Export for port_forwarding.sh
 export PF_HOSTNAME PF_GATEWAY PIA_TOKEN
